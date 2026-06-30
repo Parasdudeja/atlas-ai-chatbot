@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink-950: 11 14 20;
+    --ink-900: 15 19 28;
+    --ink-800: 19 23 34;
+    --ink-700: 27 33 48;
+    --ink-600: 36 44 63;
+    --ink-border: 35 42 59;
+    --mist-100: 244 245 249;
+    --mist-300: 199 204 218;
+    --mist-400: 156 163 184;
+    --mist-500: 123 130 152;
+  }
+
+  html.light {
+    --ink-950: 247 248 251;
+    --ink-900: 255 255 255;
+    --ink-800: 255 255 255;
+    --ink-700: 237 239 245;
+    --ink-600: 222 226 236;
+    --ink-border: 224 227 235;
+    --mist-100: 23 26 36;
+    --mist-300: 65 71 92;
+    --mist-400: 100 107 130;
+    --mist-500: 124 130 150;
+  }
+
+  * {
+    @apply border-ink-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(124, 156, 255, 0.07), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(242, 184, 75, 0.05), transparent 35%);
+  }
+
+  ::selection {
+    background: rgba(124, 156, 255, 0.35);
+  }
+
+  /* Visible, accessible focus state for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid #7c9cff;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #242c3f transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #242c3f;
+    border-radius: 999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5
+      font-medium text-ink-950 shadow-soft transition-all duration-200
+      hover:bg-accent-bright hover:-translate-y-0.5 active:translate-y-0
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-border
+      bg-ink-800 px-5 py-2.5 font-medium text-mist-100 transition-all duration-200
+      hover:border-accent-dim hover:bg-ink-700
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-mist-400
+      transition-colors duration-150 hover:bg-ink-700 hover:text-mist-100;
+  }
+
+  .card {
+    @apply rounded-xl2 border border-ink-border bg-ink-800/60 backdrop-blur-sm;
+  }
+}
